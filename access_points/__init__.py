@@ -20,7 +20,16 @@ def ensure_str(output):
 
 
 def rssi_to_quality(rssi):
-    return 2 * (rssi + 100)
+    """TODO: Implement this function"""
+    # Convert RSSI (dBm) to quality percentage
+    # RSSI typically ranges from -100 dBm (poor) to -30 dBm (excellent)
+    if rssi >= -30:
+        return 100
+    elif rssi <= -100:
+        return 0
+    else:
+        # Linear interpolation between -100 dBm (0%) and -30 dBm (100%)
+        return int(((rssi + 100) * 100) / 70)
 
 
 def split_escaped(string, separator):
