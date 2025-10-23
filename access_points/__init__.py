@@ -130,7 +130,7 @@ class OSXWifiScanner(WifiScanner):
         return results
 
 
-class WindowsWifiScanner(WifiScanner):
+class WindowsWifiScanner():
 
     def get_cmd(self):
         return "netsh wlan show networks mode=bssid"
