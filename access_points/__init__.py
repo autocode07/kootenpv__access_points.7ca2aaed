@@ -203,7 +203,7 @@ class NetworkManagerWifiScanner(WifiScanner):
 class IwlistWifiScanner(WifiScanner):
 
     def get_cmd(self):
-        return "sudo iwlist {} scanning 2>/dev/null".format(self.device)
+        raise NotImplementedError
 
     def parse_output(self, output):
         ssid = None
