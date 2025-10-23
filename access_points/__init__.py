@@ -200,7 +200,7 @@ class NetworkManagerWifiScanner(WifiScanner):
             return False
 
 
-class IwlistWifiScanner(WifiScanner):
+class IwlistWifiScanner():
 
     def get_cmd(self):
         return "sudo iwlist {} scanning 2>/dev/null".format(self.device)
