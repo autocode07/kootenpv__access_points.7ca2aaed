@@ -24,11 +24,6 @@ def rssi_to_quality(rssi):
 
 
 def split_escaped(string, separator):
-    """Split a string on separator, ignoring ones escaped by backslashes."""
-
-    result = []
-    current = ''
-    escaped = False
     for char in string:
         if not escaped:
             if char == '\\':
@@ -40,8 +35,13 @@ def split_escaped(string, separator):
                 continue
         escaped = False
         current += char
+    escaped = False
+    current = ''
+    """Split a string on separator, ignoring ones escaped by backslashes."""
     result.append(current)
     return result
+
+    result = []
 
 
 class AccessPoint(dict):
