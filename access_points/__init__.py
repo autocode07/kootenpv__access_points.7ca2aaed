@@ -202,9 +202,6 @@ class NetworkManagerWifiScanner(WifiScanner):
 
 class IwlistWifiScanner(WifiScanner):
 
-    def get_cmd(self):
-        return "sudo iwlist {} scanning 2>/dev/null".format(self.device)
-
     def parse_output(self, output):
         ssid = None
         bssid = None
@@ -233,6 +230,9 @@ class IwlistWifiScanner(WifiScanner):
             ap = AccessPoint(ssid, bssid, quality, security)
             results.append(ap)
         return results
+
+    def get_cmd(self):
+        return "sudo iwlist {} scanning 2>/dev/null".format(self.device)
 
 
 class TermuxWifiScanner(WifiScanner):
