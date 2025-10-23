@@ -290,7 +290,6 @@ def main():
     else:
         device = [x for x in sys.argv[1:] if "-" not in x] or [""]
         device = device[0]
-        wifi_scanner = get_scanner(device)
         access_points = wifi_scanner.get_access_points()
         if '-n' in sys.argv:
             print(len(access_points))
