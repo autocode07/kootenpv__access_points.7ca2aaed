@@ -224,7 +224,7 @@ class IwlistWifiScanner(WifiScanner):
                 bssid_line = num
             elif line.startswith("ESSID"):
                 ssid = ":".join(line.split(":")[1:]).strip().strip('"')
-            elif num > bssid_line + 2 and re.search(r"\d/\d", line):
+            elif num > bssid_line + 1 and re.search(r"\d/\d", line):
                 quality = int(line.split("=")[1].split("/")[0])
                 bssid_line = -1000000000
             elif line.startswith("IE:") and line.find('Unknown') == -1:
