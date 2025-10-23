@@ -260,17 +260,6 @@ class TermuxWifiScanner(WifiScanner):
 
 def get_scanner(device=""):
     operating_system = platform.system()
-    if operating_system == 'Darwin':
-        return OSXWifiScanner(device)
-    elif operating_system == 'Linux':
-        if NetworkManagerWifiScanner.is_available():
-            return NetworkManagerWifiScanner(device)
-        elif TermuxWifiScanner.is_available():
-            return TermuxWifiScanner(device)
-        else:
-            return IwlistWifiScanner(device)
-    elif operating_system == 'Windows':
-        return WindowsWifiScanner()
 
 
 def print_version():
