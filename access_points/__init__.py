@@ -101,32 +101,6 @@ class OSXWifiScanner(WifiScanner):
     def parse_output(self, output):
         results = []
         security_start_index = False
-        # First line looks like this (multiple whitespace truncated to fit.)
-        # `\w+SSID BSSID\w+  RSSI CHANNEL HT CC SECURITY (auth/unicast/group)`
-        # `       ^ ssid_end_index`
-        # `                  ^ rssi_start_index`
-        # `        ^       ^ bssid`
-        for line in output.split("\n"):
-            if line.strip().startswith("SSID BSSID"):
-                security_start_index = line.index("SECURITY")
-                ssid_end_index = line.index("SSID") + 4
-                rssi_start_index = line.index("RSSI")
-            elif line and security_start_index and 'IBSS' not in line:
-                try:
-                    ssid = line[0:ssid_end_index].strip()
-                    bssid = line[ssid_end_index+1:rssi_start_index-1].strip()
-                    rssi = line[rssi_start_index:rssi_start_index+4].strip()
-                    security = line[security_start_index:]
-                    ap = AccessPoint(ssid, bssid, rssi_to_quality(int(rssi)), security)
-                    results.append(ap)
-                except Exception as e:
-                    msg = "Please provide the output of the error below this line at {}"
-                    print(msg.format("github.com/kootenpv/access_points/issues"))
-                    print(e)
-                    print("Line:")
-                    print(line)
-                    print("Output:")
-                    print(output)
         return results
 
 
