@@ -205,35 +205,6 @@ class IwlistWifiScanner(WifiScanner):
     def get_cmd(self):
         return "sudo iwlist {} scanning 2>/dev/null".format(self.device)
 
-    def parse_output(self, output):
-        ssid = None
-        bssid = None
-        bssid_line = -1000000
-        quality = None
-        security = None
-        security = []
-        results = []
-        for num, line in enumerate(output.split("\n")):
-            line = line.strip()
-            if line.startswith("Cell"):
-                if bssid is not None:
-                    ap = AccessPoint(ssid, bssid, quality, security)
-                    results.append(ap)
-                    security = []
-                bssid = ":".join(line.split(":")[1:]).strip()
-                bssid_line = num
-            elif line.startswith("ESSID"):
-                ssid = ":".join(line.split(":")[1:]).strip().strip('"')
-            elif num > bssid_line + 2 and re.search(r"\d/\d", line):
-                quality = int(line.split("=")[1].split("/")[0])
-                bssid_line = -1000000000
-            elif line.startswith("IE:") and line.find('Unknown') == -1:
-                security.append(line[4:])
-        if bssid is not None:
-            ap = AccessPoint(ssid, bssid, quality, security)
-            results.append(ap)
-        return results
-
 
 class TermuxWifiScanner(WifiScanner):
     """Wifi scanning tool using Termux on Android"""
