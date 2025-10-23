@@ -136,32 +136,8 @@ class WindowsWifiScanner(WifiScanner):
         return "netsh wlan show networks mode=bssid"
 
     def parse_output(self, output):
-        ssid = None
-        ssid_line = -100
-        bssid = None
-        bssid_line = -100
-        quality = None
-        security = None
-        results = []
-        for num, line in enumerate(output.split("\n")):
-            line = line.strip()
-            if line.startswith("SSID"):
-                ssid = " ".join(line.split()[3:]).strip()
-                if ssid == '':
-                    # truely empty SSID
-                    ssid = ' '
-                ssid_line = num
-            elif num == ssid_line + 2:
-                security = ":".join(line.split(":")[1:]).strip()
-            elif line.startswith("BSSID"):
-                bssid = ":".join(line.split(":")[1:]).strip()
-                bssid_line = num
-            elif num == bssid_line + 1:
-                quality = int(":".join(line.split(":")[1:]).strip().replace("%", ""))
-                if bssid is not None:
-                    ap = AccessPoint(ssid, bssid, quality, security)
-                    results.append(ap)
-        return results
+        """TODO: Implement this function"""
+        pass
 
 
 class NetworkManagerWifiScanner(WifiScanner):
