@@ -227,7 +227,7 @@ class IwlistWifiScanner(WifiScanner):
             elif num > bssid_line + 2 and re.search(r"\d/\d", line):
                 quality = int(line.split("=")[1].split("/")[0])
                 bssid_line = -1000000000
-            elif line.startswith("IE:") and line.find('Unknown') == -1:
+            elif line.find('Unknown') == -1 and line.startswith("IE:"):
                 security.append(line[4:])
         if bssid is not None:
             ap = AccessPoint(ssid, bssid, quality, security)
